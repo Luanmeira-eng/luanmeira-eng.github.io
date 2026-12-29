@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luan Meira, Engenharia Mecânica</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="css/estilo.css" rel="stylesheet"></head><body>
+<header>
+<nav><strong>Luan da Silva Meira</strong><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a></nav>
+<div class="capa"><h1>Estudante de Engenharia Mecânica</h1>
+<p>Projeto, prototipagem e fabricação.</p>
+<a class="botao" href="#projetos">Ver projetos</a></div>
+</header>
+<main>
+<section id="projetos"><h2>Projetos</h2><div class="grade">
+<article>
+<div class="quadro">
+<div class="trilho"><a href="cariocasat.html" class=""><img src="img/cariocasat.jpg" alt="CariocaSat ao pôr do sol"></a><a href="cariocasat.html" class="render"><img src="img/cnc.jpg" alt="Modelo 3D da CNC embarcada"></a><a href="cariocasat.html" class="render"><img src="img/explodida.jpg" alt="Vista explodida do CariocaSat"></a></div>
+<p class="legenda">Satélite com uma CNC embarcada para fresagem de PCB.</p>
+<button class="seta ant" aria-label="Foto anterior">&#8249;</button><button class="seta prox" aria-label="Próxima foto">&#8250;</button>
+</div>
+<h3><a href="cariocasat.html">CariocaSat</a></h3><p>UERJsats, IREC e LASC 2025</p>
+</article>
+<article>
+<div class="quadro">
+<div class="trilho"><a href="amaralsat.html" class=""><img src="img/amaral.jpg" alt="AmaralSat em teste, suspenso por fios"></a><a href="amaralsat.html" class="render"><img src="img/amaral-cad.jpg" alt="Modelo 3D do AmaralSat com painéis solares"></a><a href="amaralsat.html" class="render"><img src="img/amaral-mecanismo.jpg" alt="Modelo 3D de um mecanismo do AmaralSat"></a></div>
+<p class="legenda">Satélite premiado com o 3º lugar em uma competição internacional, o CubeDesign 2026.</p>
+<button class="seta ant" aria-label="Foto anterior">&#8249;</button><button class="seta prox" aria-label="Próxima foto">&#8250;</button>
+</div>
+<h3><a href="amaralsat.html">AmaralSat</a></h3><p>UERJsats, CubeDesign 2026</p>
+</article>
+<article>
+<div class="quadro">
+<div class="trilho"><a href="troiasat.html" class="render"><img src="img/troiasat.jpg" alt="Modelo 3D do TroiaSat"></a><a href="troiasat.html" class="render"><img src="img/basedrone.jpg" alt="Drone sobre a base deslizante"></a></div>
+<p class="legenda">Satélite com drone usado para missões de reconhecimento de área com auxílio da câmera acoplada.</p>
+<button class="seta ant" aria-label="Foto anterior">&#8249;</button><button class="seta prox" aria-label="Próxima foto">&#8250;</button>
+</div>
+<h3><a href="troiasat.html">TroiaSat</a></h3><p>UERJsats, LASC 2026</p>
+</article><article><div class="quadro vazio">Fotos em breve</div><h3>Relógio de engrenagens</h3><p>Em andamento</p></article>
+</div></section>
+<section id="sobre" class="sobre">
+<div class="perfil">
+<img class="ativa" src="img/perfil.jpg" alt="Luan apresentando os satélites da UERJsats">
+<img src="img/perfil2.jpg" alt="Luan erguendo um satélite em competição">
+<img src="img/perfil3.jpg" alt="Luan com a bandeira do Brasil, um CubeSat e um troféu">
+</div>
+<div><h2>Sobre mim</h2>
+<p>Estou cursando Engenharia Mecânica na UERJ e, desde pequeno, gosto de entender como as coisas funcionam de ponta a ponta. Por isso encaro a faculdade como um laboratório aberto para me encontrar na engenharia: passo pela parte mecânica (CAD, FEA, usinagem e solda), pela eletrônica (circuitos e microcontroladores) e chego até a programação.</p></div>
+</section>
+</main>
+<footer id="contato"><h2>Contato</h2>
+<p><a href="mailto:luan.meira11@gmail.com">luan.meira11@gmail.com</a> <a href="https://www.linkedin.com/in/luan-meira-b5ba393bb/" target="_blank" rel="noopener">LinkedIn</a></p></footer>
+<script>
+document.querySelectorAll('.quadro:not(.vazio)').forEach(q=>{
+  const t=q.querySelector('.trilho');
+  const n=t.children.length;                  // quantidade de fotos
+  t.append(t.children[0].cloneNode(true));    // cópia da 1ª no fim, para o giro não "voltar correndo"
+  function vai(d){                            // d = 1 avança, -1 volta
+    const w=t.clientWidth;
+    let i=Math.round(t.scrollLeft/w);         // foto atual
+    if(d>0 && i>=n){t.scrollLeft=0; i=0;}     // na cópia: pula sem animação para a 1ª
+    if(d<0 && i<=0){t.scrollLeft=n*w; i=n;}   // na 1ª: pula para a cópia antes de voltar
+    t.scrollTo({left:(i+d)*w,behavior:'smooth'});
+  }
+  q.querySelector('.ant').onclick=()=>vai(-1);
+  q.querySelector('.prox').onclick=()=>vai(1);
+  // troca de foto só enquanto o mouse está em cima; ao sair, volta para a primeira
+  if(matchMedia('(hover:hover)').matches){
+    let timer;
+    q.addEventListener('mouseenter',()=>{timer=setInterval(()=>vai(1),2000)});
+    q.addEventListener('mouseleave',()=>{clearInterval(timer);t.scrollTo({left:0,behavior:'instant'})});
+  }
+});
+</script><script>
+// a cada 4 s, a classe "ativa" passa para a próxima foto do perfil
+const fotos=document.querySelectorAll('.perfil img');
+let atual=0;
+setInterval(()=>{
+  fotos[atual].classList.remove('ativa');
+  atual=(atual+1)%fotos.length;   // depois da última volta para a primeira
+  fotos[atual].classList.add('ativa');
+},4000);
+</script></body></html>
