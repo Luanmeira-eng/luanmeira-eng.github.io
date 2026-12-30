@@ -55,3 +55,12 @@ nav,.capa{position:relative;z-index:1}
 .sobre h2{font-size:2.3rem}
 @media(max-width:800px){.sobre{grid-template-columns:1fr}.sobre p{font-size:1.15rem}}
 .trilho video{width:100%;height:100%;object-fit:contain}
+
+.sobre .cargos{font-size:1.05rem;color:var(--suave);border-left:3px solid var(--azul);padding-left:14px}
+.projeto h2{margin:24px 0 4px;font-size:2.4rem}
+.projeto .evento{color:var(--suave);margin-bottom:20px}
+.projeto h3{margin-top:28px}
+.projeto video{width:100%;margin-top:28px;border-radius:18px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:32px;align-items:start}
+.galeria img{width:100%;border-radius:18px}
+@media(max-width:500px){nav{gap:8px 20px}nav strong{width:100%}}
